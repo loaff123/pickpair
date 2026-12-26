@@ -1,5 +1,7 @@
 # PickPair
 
+[Open the interactive planner · 在线体验](https://loaff123.github.io/pickpair/)
+
 Two changes to a 128-slot fast-pick zone raised complete coverage from 53 to 70 of 2,005 October baskets in a historical replay. Picking by frequency covered more individual lines but only 59 complete baskets.
 
 PickPair finds the best **zero, one or two simultaneous exchanges** for a known batch. Lock essential SKUs and cap how many previously complete baskets may lose coverage. Review exactly which baskets change. One SKU takes one slot, with enough stock for every order. Check space, stock, replenishment and handling costs separately before moving goods.
