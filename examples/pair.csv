@@ -1,0 +1,13 @@
+kind,count,items
+rack,0,CUP LID TRAY SOAP
+lock,0,TRAY
+order,6,CUP TRAY
+order,1,LID
+order,1,SOAP
+order,9,TEA TIN
+order,4,COCOA TRAY
+order,3,CUP TEA TIN
+order,5,COCOA MILK SUGAR
+later,3,TEA TIN
+later,4,SOAP LID
+later,2,CUP TRAY

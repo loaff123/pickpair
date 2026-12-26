@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src data:">
+<link rel="icon" href="data:,">
+<title>PickPair · Fast-pick planning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap flex"><div class="logo"><svg viewBox="0 0 44 40" width="42" height="40" aria-hidden="true"><path fill="#263fbb" d="M1 9 16 1l15 8v17l-15 8L1 26Z"/><path fill="#ffb859" d="M16 18 31 10l12 7v16l-12 6-15-7Z"/><path fill="none" stroke="#fff" stroke-width="2" d="m2 9 14 8 15-8M16 17v15m1-14 14 8 12-9M31 26v13"/></svg>PickPair</div>
+<div class="flex"><span class="privacy" data-cn="文件在本机处理">Files stay local</span><button id="lang" lang="zh-CN">简体中文</button></div></div></header>
+<main class="wrap">
+<div class="title flex"><div><h1 data-cn="快拣区换货规划">Fast-pick assortment</h1>
+<p data-cn="最多换入两种商品，让更多订单能在同一区内配齐。">Change up to two SKUs to fill more baskets entirely from one zone.</p></div>
+<div class="flex controls"><select id="source" aria-label="Source / 数据来源"><option value="retail" data-cn="UCI 零售订单">UCI retail orders</option><option value="pair" data-cn="组合案例 · 模拟">Pair example · simulated</option><option value="file" disabled hidden data-cn="已导入">Imported</option></select>
+<input type="file" accept=".csv" hidden id="file"><button class="primary" id="import" data-cn="导入 CSV">Import CSV</button></div></div>
+<div class="layout">
+<aside>
+<div class="flex"><h2 data-cn="货架设置">Rack settings</h2><button class="link" id="reset" data-cn="重置">Reset</button></div>
+<div id="retail">
+<div class="fields"><label><span data-cn="决策月份">Plan month</span><select id="month"></select></label>
+<label><span data-cn="货位数">Slots</span><select id="slots"><option>48</option><option selected>128</option><option>256</option></select></label></div>
+<label class="toggle"><input id="multi" type="checkbox"><span data-cn="仅保留多品种订单">Multi-SKU orders only</span></label>
+<p data-cn="按上月订单频次建立初始货架。切换样本会重置锁定项。">Seeded by the prior month's order frequency. Changing the sample resets locks.</p>
+<div class="cases"><button id="together" data-cn="5 月 · 组合收益">May · Pair gain</button><button id="reverse" data-cn="1 月 · 后期变差">Jan · Reversal</button></div>
+<p data-cn="案例会重置交换和损失上限。">Presets reset both limits.</p>
+</div>
+<div class="fields"><label><span data-cn="最多交换">Max swaps</span><select id="moves"><option>0</option><option>1</option><option selected>2</option></select></label>
+<label><span data-cn="最多损失订单">Max lost</span><input type="number" required min="0" max="1000000000" step="1" id="cap" value="2"></label></div>
+<p data-cn="损失上限只约束决策期内原本能配齐、调整后无法配齐的订单数。">Limit how many currently complete baskets may lose coverage in the planning period.</p>
+<div class="lock"><label><span data-cn="锁定在架商品">Protect a stocked SKU</span><select id="sku"></select></label><button id="protect" data-cn="锁定">Lock</button></div>
+<div id="locks"></div>
+<details><summary data-cn="CSV 格式与假设">CSV format and rules</summary><p data-cn="UTF-8 文件，订单行最多 4 MB。rack 为当前货架，lock 为锁定项，order 为决策期，later 为可选的留出期。商品编号以单个空格分隔。首列后是订单次数，货架和锁定行填 0。">UTF-8, 4 MB of order and later rows max. Use rack for the current assortment, lock for protected items, order for the plan and later for an optional holdout. Separate IDs with single spaces. Use zero counts for rack and lock rows.</p>
+<pre>kind,count,items
+rack,0,A B C
+lock,0,A
+order,4,A D
+later,2,B C</pre>
+<a href="examples/pair.csv" download data-cn="下载 CSV 示例">Example CSV</a></details>
+</aside>
+<section aria-label="Plan / 方案">
+<p id="error" role="alert" hidden></p><p id="busy" role="status">Calculating…</p>
+<div id="results" hidden>
+<div class="hero">
+<div class="flex summary"><h2 data-cn="整单覆盖">Complete baskets</h2><span id="identity"></span></div>
+<div id="scores" role="status"></div>
+<div id="notice"></div>
+</div>
+<div class="plan box">
+<div class="flex section-title"><h2 data-cn="建议一起调整">Change together</h2><button class="link" id="next" data-cn="调整后 CSV ↓">Next rack CSV ↓</button></div>
+<div id="swaps"></div><p id="planNote"></p>
+</div>
+<div class="box comparison">
+<div class="flex section-title"><h2 data-cn="相同限制下的对照">Same limits, different rules</h2></div>
+<div class="scroll"><table><thead><tr><th data-cn="方法">Method</th><th data-cn="整单">Complete</th><th data-cn="商品行">Lines</th><th data-cn="后期整单">Later</th></tr></thead><tbody id="policies"></tbody></table></div>
+<p id="evidence"></p>
+<details><summary data-cn="怎样比较">How to read this</summary>
+<p data-cn="整单法在决策期精确优化。逐次法先固定一次能严格改进的最佳交换。频次法在相同限制下最大化已覆盖商品行。每篮每种商品计一行。后期数据不参与优化。">PickPair maximizes complete baskets in the plan. Sequential commits to the best improving single swap first. Frequency maximizes covered SKU lines under the same constraints. Each SKU counts once per basket. Later orders never guide selection.</p></details>
+</div>
+</div></section></div>
+<section id="ledger" class="box" hidden>
+<div class="flex section-title"><h2 data-cn="哪些订单变了">Changed baskets</h2><div class="flex controls">
+<select id="period" aria-label="Period / 查看时期"><option value="plan" data-cn="决策期">Plan</option><option value="later" data-cn="后期">Later</option></select>
+<button id="changes" data-cn="变动 CSV ↓">Changes CSV ↓</button></div></div>
+<div id="rows"></div><div class="flex pager"><button id="prev" data-cn="上一页">Previous</button><span id="page"></span><button id="more" data-cn="下一页">Next</button></div></section>
+<div class="flex downloads" hidden id="downloads"><p data-cn="用输入和结果复核。重导调整后 CSV 会重置预算。">Use Input CSV and Plan JSON for review. Reimporting Next rack starts a new budget.</p><div class="flex controls"><button id="input" data-cn="输入 CSV ↓">Input CSV ↓</button><button id="plan" data-cn="结果 JSON ↓">Plan JSON ↓</button></div></div>
+<footer><p data-cn="假设一个商品占一个货位且存量充足。覆盖表示商品种类齐全，未计数量、行走时间、补货或利润。示例货架为模拟。">One slot per SKU with sufficient stock. Coverage counts assortment only. Quantities, walking time, replenishment and profit are outside the model. Example racks are simulated.</p>
+<p><span data-cn="示例改编自 Daqing Chen 的 UCI Online Retail（2015），按月汇总正价商品篮。">Examples adapted from Daqing Chen, UCI Online Retail (2015). Positive merchandise baskets aggregated by month.</span> <a href="https://doi.org/10.24432/C5BW33">UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/loaff123/pickpair" data-cn="源码与验证">Source &amp; tests</a></p></footer>
+</main><script type="module" src="app.mjs"></script>
+</body></html>
