@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "source": 541909,
+    "accepted_lines": 502695,
+    "other_codes": 2297,
+    "not_positive_sale": 11392,
+    "partial_month": 25525,
+    "orders": 18957,
+    "patterns": 18567,
+    "distinct_lines": 492881,
+    "months": 12
+  },
+  "sha256": "c2c79fed6d0fc00b41b200a35eb213369408a82d89019fc64968722f61480ec0"
+}

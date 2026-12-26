@@ -1,0 +1,111 @@
+{
+  "slots": 128,
+  "moves": 2,
+  "maxLost": 2,
+  "optimal": {
+    "add": [
+      "23084",
+      "23284"
+    ],
+    "remove": [
+      "20712",
+      "20727"
+    ],
+    "total": 2005,
+    "before": 53,
+    "after": 70,
+    "gained": 17,
+    "lost": 0,
+    "lines": 12600,
+    "nextLines": 12647,
+    "allLines": 57477,
+    "later": {
+      "total": 2751,
+      "before": 67,
+      "after": 88,
+      "gained": 22,
+      "lost": 1,
+      "lines": 16913,
+      "nextLines": 17312,
+      "allLines": 80378
+    }
+  },
+  "sequential": {
+    "add": [
+      "23084",
+      "23284"
+    ],
+    "remove": [
+      "20712",
+      "20727"
+    ],
+    "total": 2005,
+    "before": 53,
+    "after": 70,
+    "gained": 17,
+    "lost": 0,
+    "lines": 12600,
+    "nextLines": 12647,
+    "allLines": 57477,
+    "later": {
+      "total": 2751,
+      "before": 67,
+      "after": 88,
+      "gained": 22,
+      "lost": 1,
+      "lines": 16913,
+      "nextLines": 17312,
+      "allLines": 80378
+    }
+  },
+  "frequency": {
+    "add": [
+      "22577",
+      "23284"
+    ],
+    "remove": [
+      "22379",
+      "22659"
+    ],
+    "total": 2005,
+    "before": 53,
+    "after": 59,
+    "gained": 8,
+    "lost": 2,
+    "lines": 12600,
+    "nextLines": 12798,
+    "allLines": 57477,
+    "later": {
+      "total": 2751,
+      "before": 67,
+      "after": 69,
+      "gained": 2,
+      "lost": 0,
+      "lines": 16913,
+      "nextLines": 17146,
+      "allLines": 80378
+    }
+  },
+  "stay": {
+    "add": [],
+    "remove": [],
+    "total": 2005,
+    "before": 53,
+    "after": 53,
+    "gained": 0,
+    "lost": 0,
+    "lines": 12600,
+    "nextLines": 12600,
+    "allLines": 57477,
+    "later": {
+      "total": 2751,
+      "before": 67,
+      "after": 67,
+      "gained": 0,
+      "lost": 0,
+      "lines": 16913,
+      "nextLines": 16913,
+      "allLines": 80378
+    }
+  }
+}

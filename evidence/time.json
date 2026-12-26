@@ -1,0 +1,43 @@
+{
+  "seed": 4391781,
+  "node": "v24.22.3",
+  "arch": "x64",
+  "platform": "linux",
+  "slots": 256,
+  "orders": 20000,
+  "extras": 1400,
+  "scores": {
+    "exact": 1014,
+    "frequency": 1000,
+    "sequential": 1014
+  },
+  "trials": {
+    "exact": [
+      157.624,
+      38.353,
+      99.317,
+      50.329,
+      38.618
+    ],
+    "frequency": [
+      132.308,
+      55.258,
+      90.801,
+      45.797,
+      46.426
+    ],
+    "sequential": [
+      95.902,
+      76.802,
+      67.362,
+      61.898,
+      50.552
+    ]
+  },
+  "medianMs": {
+    "exact": 50.329,
+    "frequency": 55.258,
+    "sequential": 67.362
+  },
+  "peakKiB": 148304
+}

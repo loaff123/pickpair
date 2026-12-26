@@ -1,0 +1,19 @@
+{
+  "seed": 832717,
+  "hand": 13,
+  "negative_controls_rejected": 11,
+  "exhaustive_collections": 1023,
+  "seeded_cases": 2000,
+  "checked": 3036,
+  "candidate_racks": 65612,
+  "blocked_by_cap": 15019,
+  "best_by_moves": [
+    1442,
+    1202,
+    392
+  ],
+  "positive_loss": 430,
+  "tight_positive_cap": 18,
+  "all_locked": 148,
+  "zero_cap": 407
+}
